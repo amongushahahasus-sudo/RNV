@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8ed">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="mango RNV">
+  <meta name="description" content="全国の駅と路線を検索し、掲載駅の発車時刻と地域ごとの運行情報を確認できます。">
+  <title>mango RNV | 時刻表・運行情報</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="install.js"></script>
+  <script type="module" src="national.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 10h14M8 18l-2 3m10-3 2 3M9 14h.01M15 14h.01M12 3v7"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 1.8"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3.1-7 3.8 14 3.2-7H21"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.75 5.57 6.15.89-4.45 4.34 1.05 6.12L12 17.03l-5.5 2.89 1.05-6.12L3.1 9.46l6.15-.89L12 3Z"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.4"/><circle cx="9" cy="9.5" r="1.5"/><path d="m4.5 17 4-3.8 2.5 2.1 4.5-4.3 4.5 4.2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 11h16"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6.5" cy="6" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="M9 6h5a4 4 0 0 1 0 8h-4a2 2 0 0 0 0 4h5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M4.5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 10a7.6 7.6 0 0 0-13-3.6L4 9m0-5v5h5m-4.5 5a7.6 7.6 0 0 0 13 3.6L20 15m0 5v-5h-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11m-4-4 4 4 4-4M4.5 16v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"/></symbol>
+  </svg>
+
+  <aside class="sidebar" aria-label="mango RNV">
+    <a class="brand" href="#" aria-label="mango RNV ホーム">
+      <span class="brand-mark"><svg class="icon"><use href="#i-train"/></svg></span>
+      <span class="brand-name">mango <span>RNV</span></span>
+    </a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <button id="nav-dashboard" class="nav-link is-active" type="button" aria-current="page" aria-label="ダッシュボード"><svg class="icon"><use href="#i-grid"/></svg><span>ダッシュボード</span></button>
+      <button id="nav-national" class="nav-link" type="button"><svg class="icon"><use href="#i-route"/></svg><span>駅・路線</span></button>
+      <button id="nav-timetable" class="nav-link" type="button"><svg class="icon"><use href="#i-clock"/></svg><span>時刻表</span></button>
+      <button id="nav-status" class="nav-link" type="button"><svg class="icon"><use href="#i-activity"/></svg><span>運行情報</span></button>
+      <button id="nav-favorites" class="nav-link" type="button"><svg class="icon"><use href="#i-star"/></svg><span>お気に入り</span></button>
+      <button id="nav-photos" class="nav-link" type="button"><svg class="icon"><use href="#i-photo"/></svg><span>車両写真</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button id="open-info" class="source-button" type="button"><svg class="icon"><use href="#i-info"/></svg><span>データについて</span></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <a class="mobile-brand" href="#" aria-label="mango RNV ホーム"><span class="brand-mark"><svg class="icon"><use href="#i-train"/></svg></span><strong class="brand-name">mango <span>RNV</span></strong></a>
+      <span class="topbar-label" id="page-label">ダッシュボード</span>
+      <div class="header-actions">
+        <div class="header-time" aria-label="日本標準時">
+          <svg class="icon"><use href="#i-calendar"/></svg>
+          <span id="clock-date">—</span>
+          <span class="header-time-divider"></span>
+          <time id="clock-time">--:--</time><span class="timezone">JST</span>
+        </div>
+        <button id="open-install" class="install-trigger" type="button" aria-label="アプリを入手" aria-haspopup="dialog" title="アプリを入手"><svg class="icon"><use href="#i-download"/></svg><span>アプリを入手</span></button>
+      </div>
+    </header>
+
+    <div id="dashboard-view">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-content">
+          <div class="hero-region"><svg class="icon"><use href="#i-pin"/></svg>全国の鉄道</div>
+          <h1 id="hero-heading">時刻表・運行情報</h1>
+          <p>駅名から、次に乗る電車を探す。</p>
+          <form id="station-form" class="station-search" role="search">
+            <label class="sr-only" for="station-query">駅名</label>
+            <svg class="icon search-icon"><use href="#i-search"/></svg>
+            <input id="station-query" type="text" placeholder="駅名を入力（例：名古屋）" autocomplete="off" enterkeyhint="search">
+            <button class="search-submit" type="submit">検索<svg class="icon"><use href="#i-right"/></svg></button>
+            <div id="station-results" class="station-results" hidden></div>
+          </form>
+          <div class="hero-shortcuts"><span>主要駅</span><div id="quick-stations" class="quick-stations"></div><button type="button" class="hero-catalogue" data-nav="national">駅・路線一覧<svg class="icon"><use href="#i-chevron"/></svg></button></div>
+        </div>
+      </section>
+
+      <div class="dashboard-grid">
+        <section id="schedule-section" class="board-section" aria-labelledby="schedule-heading">
+          <div class="section-heading">
+            <span class="section-icon"><svg class="icon"><use href="#i-clock"/></svg></span>
+            <h2 id="schedule-heading">発車案内</h2>
+            <div class="schedule-actions section-meta">
+              <button type="button" id="open-shinkansen" class="shinkansen-shortcut"><svg class="icon"><use href="#i-train"/></svg>新幹線</button>
+              <span id="board-calendar">定期ダイヤ</span>
+            </div>
+          </div>
+          <div class="panel schedule-panel">
+            <div class="station-header">
+              <div class="station-identity">
+                <h3 id="board-station" class="sr-only">名古屋駅</h3>
+                <div class="select-wrap station-select-wrap">
+                  <label for="station-select" class="sr-only">発車案内の駅を切り替える</label>
+                  <select id="station-select" title="駅を切り替える"><option value="nagoya">名古屋駅</option></select>
+                  <svg class="icon"><use href="#i-down"/></svg>
+                </div>
+                <span id="board-roman">Nagoya</span>
+              </div>
+              <div class="station-actions">
+                <button id="favorite-button" class="icon-button star-button" type="button" aria-label="お気に入りに追加" aria-pressed="false" title="お気に入りに追加"><svg class="icon"><use href="#i-star"/></svg></button>
+                <div class="select-wrap line-select-wrap">
+                  <label for="line-select" class="sr-only">路線</label>
+                  <select id="line-select"><option>路線</option></select>
+                  <svg class="icon"><use href="#i-down"/></svg>
+                </div>
+              </div>
+            </div>
+            <div id="board-directions" class="direction-tabs" aria-label="方面"></div>
+            <div class="departure-table-head" aria-hidden="true">
+              <span>発車時刻</span><span>行き先・種別</span><span>のりば</span><span>発車まで</span>
+            </div>
+            <ul id="departure-list" class="departure-list" aria-label="次の発車" aria-live="polite"></ul>
+            <div class="panel-footer">
+              <button id="full-timetable" class="panel-link" type="button">時刻表をすべて見る<svg class="icon"><use href="#i-right"/></svg></button>
+            </div>
+          </div>
+        </section>
+
+        <section id="status-section" class="board-section" aria-labelledby="status-heading">
+          <div class="section-heading">
+            <span class="section-icon"><svg class="icon"><use href="#i-activity"/></svg></span>
+            <h2 id="status-heading">運行状況</h2>
+            <div class="status-actions section-meta">
+              <div class="select-wrap">
+                <label for="status-area" class="sr-only">運行状況の地域</label>
+                <select id="status-area">
+                  <option value="2">北海道</option>
+                  <option value="3">東北</option>
+                  <option value="4">関東</option>
+                  <option value="local" selected>中部・主要路線</option>
+                  <option value="5">中部・全域</option>
+                  <option value="6">近畿</option>
+                  <option value="8">中国</option>
+                  <option value="9">四国</option>
+                  <option value="7">九州・沖縄</option>
+                  <option value="1">新幹線</option>
+                </select>
+                <svg class="icon"><use href="#i-down"/></svg>
+              </div>
+              <button id="status-refresh" class="icon-button refresh-button" type="button" aria-label="運行状況を更新" title="運行状況を更新"><svg class="icon"><use href="#i-refresh"/></svg></button>
+            </div>
+          </div>
+          <div class="panel status-panel">
+            <div class="status-header">
+              <div class="status-context"><div id="status-summary" role="status">運行情報を確認中</div><div id="status-updated">運行情報を取得中</div></div>
+              <div class="select-wrap status-select-wrap">
+                <label for="status-filter" class="sr-only">運行状況の絞り込み</label>
+                <select id="status-filter"><option value="all">すべて</option><option value="affected">影響あり</option><option value="normal">平常運転</option></select>
+                <svg class="icon"><use href="#i-down"/></svg>
+              </div>
+            </div>
+            <div id="status-search-wrap" class="status-search" hidden>
+              <label class="sr-only" for="status-query">路線名・事業者名で運行情報を検索</label>
+              <svg class="icon"><use href="#i-search"/></svg>
+              <input id="status-query" type="search" placeholder="路線名・事業者名で検索" autocomplete="off">
+            </div>
+            <ul id="status-list" class="status-list" aria-label="路線別の運行状況"></ul>
+            <div class="panel-footer">
+              <button id="view-all-status" class="panel-link" type="button"><span data-status-more-label>すべての路線を見る</span><svg class="icon"><use href="#i-right"/></svg></button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer class="main-footer">
+        <p><svg class="icon"><use href="#i-info"/></svg>時刻は定期ダイヤです。臨時変更や運休は運行情報・事業者の案内をご確認ください。</p>
+        <button class="mobile-info" type="button" data-open-info><svg class="icon"><use href="#i-info"/></svg>データについて</button>
+      </footer>
+    </div>
+
+    <section id="national-view" class="national-view" hidden aria-labelledby="national-heading">
+      <header class="national-header">
+        <div>
+          <h1 id="national-heading">全国の駅・路線</h1>
+          <p id="national-snapshot">国土交通省の鉄道データ</p>
+        </div>
+        <dl class="national-stats" aria-label="収録数">
+          <div><dt>駅・停留場</dt><dd id="national-station-count">—</dd></div>
+          <div><dt>路線</dt><dd id="national-line-count">—</dd></div>
+        </dl>
+      </header>
+
+      <div class="panel national-panel">
+        <div class="national-tabs" role="group" aria-label="表示対象">
+          <button id="national-tab-stations" type="button" aria-pressed="true"><svg class="icon"><use href="#i-pin"/></svg>駅を探す</button>
+          <button id="national-tab-lines" type="button" aria-pressed="false"><svg class="icon"><use href="#i-route"/></svg>路線を探す</button>
+        </div>
+        <div class="national-controls">
+          <div class="national-search">
+            <label class="sr-only" for="national-query">駅名・路線名・事業者名</label>
+            <svg class="icon"><use href="#i-search"/></svg>
+            <input id="national-query" type="search" placeholder="駅名・路線名・事業者名" autocomplete="off">
+          </div>
+          <div class="select-wrap">
+            <label class="sr-only" for="national-prefecture">都道府県</label>
+            <select id="national-prefecture"><option value="">全国</option></select>
+            <svg class="icon"><use href="#i-down"/></svg>
+          </div>
+          <div class="select-wrap">
+            <label class="sr-only" for="national-kind">事業者・鉄道の区分</label>
+            <select id="national-kind"><option value="">すべての事業者</option></select>
+            <svg class="icon"><use href="#i-down"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <p id="national-result-summary" class="national-result-summary" role="status">全国の鉄道データを読み込み中</p>
+      <ul id="national-results" class="national-results" aria-label="駅・路線検索の結果"></ul>
+      <div id="national-pages" class="national-pages" hidden>
+        <button id="national-prev" type="button">前へ</button>
+        <span id="national-page-number"></span>
+        <button id="national-next" type="button">次へ</button>
+      </div>
+    </section>
+
+    <section id="favorites-view" class="favorites-view" hidden aria-labelledby="favorites-heading">
+      <div class="section-heading">
+        <span class="section-icon"><svg class="icon"><use href="#i-star"/></svg></span>
+        <h1 id="favorites-heading">お気に入り</h1>
+      </div>
+      <ul id="favorite-list" class="favorite-list" aria-label="登録した駅"></ul>
+    </section>
+    <section id="photos-view" class="photos-view" hidden aria-labelledby="photos-heading">
+      <div class="section-heading">
+        <span class="section-icon"><svg class="icon"><use href="#i-photo"/></svg></span>
+        <h1 id="photos-heading">地域の車両写真</h1>
+      </div>
+      <div id="photo-regions" class="photo-regions" role="group" aria-label="地域で絞り込む"></div>
+      <div id="photo-list" class="photo-list"></div>
+    </section>
+  </main>
+
+  <dialog id="timetable-dialog" class="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <h2 id="dialog-title">時刻表</h2>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="閉じる"><svg class="icon"><use href="#i-close"/></svg></button></form>
+    </div>
+    <div id="dialog-content" class="dialog-content"></div>
+  </dialog>
+
+  <dialog id="status-dialog" class="dialog status-dialog" aria-labelledby="status-dialog-title">
+    <div class="dialog-header">
+      <h2 id="status-dialog-title">運行状況の詳細</h2>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="閉じる"><svg class="icon"><use href="#i-close"/></svg></button></form>
+    </div>
+    <div id="status-dialog-content" class="dialog-content"></div>
+  </dialog>
+
+  <dialog id="national-route-dialog" class="dialog national-route-dialog" aria-labelledby="national-route-title">
+    <div class="dialog-header">
+      <h2 id="national-route-title">路線の駅</h2>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="閉じる"><svg class="icon"><use href="#i-close"/></svg></button></form>
+    </div>
+    <div class="dialog-content" id="national-route-detail"></div>
+  </dialog>
+
+  <dialog id="install-dialog" class="dialog install-dialog" aria-labelledby="install-title">
+    <div class="dialog-header">
+      <h2 id="install-title">mango RNV を入手</h2>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="閉じる"><svg class="icon"><use href="#i-close"/></svg></button></form>
+    </div>
+    <div class="dialog-content install-options">
+      <section class="install-option" aria-labelledby="install-device-heading">
+        <img src="assets/app-icon-192.png" class="install-app-icon" alt="" width="48" height="48">
+        <div class="install-option-content">
+          <h3 id="install-device-heading">端末にインストール</h3>
+          <p id="pwa-install-help">対応ブラウザのメニューから、ホーム画面やデスクトップに追加できます。</p>
+          <p id="pwa-install-status" role="status" hidden></p>
+          <button id="pwa-install" class="install-primary" type="button" hidden>インストール</button>
+          <a id="pwa-install-external" class="install-primary" href="./" target="_blank" rel="noopener" hidden>ブラウザで開く<svg class="icon"><use href="#i-diagonal"/></svg></a>
+        </div>
+      </section>
+      <section class="install-option" aria-labelledby="install-file-heading">
+        <span class="install-file-icon"><svg class="icon"><use href="#i-download"/></svg></span>
+        <div class="install-option-content">
+          <h3 id="install-file-heading">オフライン版を保存</h3>
+          <p>保存したファイルをブラウザで開くと、駅・路線一覧と収録済みの時刻表を使えます。</p>
+          <a id="offline-download" class="install-secondary" href="./download/mango-rnv.html" download="mango-rnv.html">HTMLをダウンロード<svg class="icon"><use href="#i-download"/></svg></a>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="info-dialog" class="dialog info-dialog" aria-labelledby="info-title">
+    <div class="dialog-header">
+      <h2 id="info-title">データについて</h2>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="閉じる"><svg class="icon"><use href="#i-close"/></svg></button></form>
+    </div>
+    <div class="dialog-content">
+      <h3>全国の駅・路線</h3>
+      <p>全国の旅客鉄道・軌道の駅と路線を、国土交通省の鉄道データをもとに掲載しています。新幹線の直通駅と運行系統の一部は、JR各社の時刻表をもとに補っています。</p>
+      <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html" target="_blank" rel="noopener noreferrer">国土交通省 国土数値情報 鉄道データ（CC BY 4.0）<svg class="icon"><use href="#i-diagonal"/></svg></a>
+      <details id="national-updates" class="national-updates" hidden>
+        <summary>反映した2026年の変更</summary>
+        <ul id="national-update-links"></ul>
+      </details>
+      <h3>発車時刻</h3>
+      <p>事業者の公開時刻表をもとに定期ダイヤを表示します。全時刻表から対象の路線・方面の出典を確認できます。運転日が限られる列車や臨時ダイヤは、事業者の案内をご確認ください。</p>
+      <div data-source-links></div>
+      <h3>運行状況</h3>
+      <p>事業者やYahoo!路線情報が公開する運行状況を地域ごとに表示します。路線を選ぶと、詳細と情報元を確認できます。</p>
+      <a href="https://transit.yahoo.co.jp/diainfo/area/5" target="_blank" rel="noopener noreferrer">参考　Yahoo!路線情報 中部の運行情報<svg class="icon"><use href="#i-diagonal"/></svg></a>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
