@@ -1,6 +1,7 @@
 import { stations, lines, localStatusLines, sources } from "./data.js";
 import { photos } from "./photos.js";
 import { updateChristmasTheme } from "./christmas.js";
+import { findGtfsTimetable, gtfsDirections, hasGtfsService } from "./gtfs-timetables.js";
 
 const byId = (id) => document.getElementById(id);
 const stationForm = byId("station-form");
@@ -502,6 +503,7 @@ function stationMatches(value) {
 }
 
 function dashboardRoute(item, operator, stationRecord) {
+  const timetable = findGtfsTimetable(stationRecord.id, item.id);
   return {
     id: item.id,
     label: item.name,
@@ -510,11 +512,13 @@ function dashboardRoute(item, operator, stationRecord) {
     code: item.code,
     officialUrl: stationRecord.timetableUrl ?? item.timetableUrl ?? operator?.timetableUrl,
     operatorUrl: item.officialUrl ?? operator?.officialUrl,
-    directions: [],
+    get directions() { return timetable ? gtfsDirections(timetable) : []; },
   };
 }
 
-function cataloguedStation(record, routes, operators) {
+function cataloguedStation(record, routes, operators, today) {
+  const scheduled = (item) => Number(hasGtfsService(record.id, item.id, today));
+  const orderedRoutes = [...routes].sort((first, second) => scheduled(second) - scheduled(first));
   return {
     id: record.id,
     name: record.name,
@@ -523,11 +527,12 @@ function cataloguedStation(record, routes, operators) {
     aliases: record.aliases,
     prefecture: record.prefecture,
     suffix: record.suffix ?? (routes.length && routes.every(({ kind }) => kind === "tram") ? "停留場" : "駅"),
-    lines: routes.map((item) => dashboardRoute(item, operators.get(item.operatorId), record)),
+    lines: orderedRoutes.map((item) => dashboardRoute(item, operators.get(item.operatorId), record)),
   };
 }
 
 function onNationalLoaded(catalogue) {
+  const today = serviceDate(tokyoDate());
   const operatorById = new Map(catalogue.operators.map((item) => [item.id, item]));
   const nationalRoutesById = new Map(catalogue.lines.map((item) => [item.id, item]));
   const localById = new Map(stations.map((item) => [item.id, item]));
@@ -549,7 +554,7 @@ function onNationalLoaded(catalogue) {
     const local = explicit ?? (candidates.length === 1 ? candidates[0] : undefined);
     const result = { record, routes };
     if (!local) {
-      withoutSchedules.push(cataloguedStation(record, routes, operatorById));
+      withoutSchedules.push(cataloguedStation(record, routes, operatorById, today));
       continue;
     }
     if (!matches.has(local.id)) matches.set(local.id, []);
@@ -569,7 +574,11 @@ function onNationalLoaded(catalogue) {
       return { ...item, nationalIds };
     });
     const remainingRoutes = nationalRoutes.filter(({ id }) => !linkedRoutes.has(id))
-      .map((item) => dashboardRoute(item, operatorById.get(item.operatorId), record));
+      .map((item) => {
+        const members = associations.filter(({ routes }) => routes.some(({ id }) => id === item.id));
+        const member = members.find(({ record }) => findGtfsTimetable(record.id, item.id)) ?? members[0];
+        return dashboardRoute(item, operatorById.get(item.operatorId), member.record);
+      });
     const merged = { ...local, prefecture: record.prefecture, lines: [...verifiedRoutes, ...remainingRoutes] };
     for (const entry of associations) nationalById.set(entry.record.id, merged);
     return merged;
@@ -848,7 +857,7 @@ function openTimetable() {
   const platform = element("p", "timetable-attribution");
   const official = element("div");
   const source = safeExternalUrl(direction.sourceUrl);
-  const defaultOfficialUrl = safeExternalUrl(direction.officialUrl ?? (source ? "" : sources.timetable));
+  const defaultOfficialUrl = safeExternalUrl(direction.officialUrl ?? route.officialUrl ?? (source ? "" : sources.timetable));
   const update = () => {
     const schedule = scheduleFor(direction, daySelect.value) ?? [];
     const showTrainPlatforms = schedule.some(({ platform: departurePlatform }) => (
@@ -875,6 +884,9 @@ function openTimetable() {
     const period = `${direction.validFrom.replaceAll("-", "/")}〜${direction.validThrough.replaceAll("-", "/")}`;
     content.append(element("p", "timetable-attribution", `データの適用期間　${period}`));
   }
+  if (direction.validFrom && !direction.validThrough) {
+    content.append(element("p", "timetable-attribution", `データの適用開始　${direction.validFrom.replaceAll("-", "/")}`));
+  }
   if (direction.note) content.append(element("p", "timetable-attribution", direction.note));
   content.append(timetable);
   if (source && direction.sourceLabel) {
@@ -884,6 +896,10 @@ function openTimetable() {
   }
   const license = safeExternalUrl(direction.licenseUrl);
   if (license) content.append(externalLink("オープンデータのライセンス ↗", license, "dialog-source-link"));
+  const operatorSite = safeExternalUrl(direction.operatorUrl);
+  if (operatorSite && operatorSite !== source && operatorSite !== defaultOfficialUrl) {
+    content.append(externalLink("事業者の公式サイトを開く ↗", operatorSite, "dialog-source-link"));
+  }
   content.append(official);
   timetableDialog.showModal();
 }

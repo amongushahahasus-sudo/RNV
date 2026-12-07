@@ -1,5 +1,6 @@
 import { akechiStations } from "./akechi-data.js";
 import { aonamiStations } from "./aonami-data.js";
+import { gtfsTimetableSources } from "./gtfs-timetables.js";
 import { jrSource, jrStations } from "./jr-data.js";
 import { kintetsuStations } from "./kintetsu-data.js";
 import { meitetsuStations } from "./meitetsu-data.js";
@@ -44,6 +45,7 @@ export const sources = {
     eastShinkansenSource,
     hokkaidoShinkansenSource,
     { label: "JR九州 駅別時刻表", url: "https://www.jrkyushu-timetable.jp/" },
+    ...gtfsTimetableSources,
   ],
 };
 

@@ -1,0 +1,540 @@
+[
+  {
+    "id": "yamagata-railway",
+    "downloadUrl": "https://api.gtfs-data.jp/v2/organizations/yamagatatetsudo/feeds/flowerliner/files/feed.zip?rid=current",
+    "source": {
+      "label": "山形鉄道株式会社・フラワー長井線GTFS（加工）",
+      "url": "https://gtfs-data.jp/search?agencyId=yamagatatetsudo&feedId=flowerliner",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja"
+    },
+    "routes": {
+      "10": [
+        "route-7e09aaf25825"
+      ]
+    },
+    "directionLabels": {
+      "10": {
+        "0": "赤湯方面",
+        "1": "荒砥方面"
+      }
+    }
+  },
+  {
+    "id": "toyama-chiho-tram",
+    "downloadUrl": "https://api.gtfs-data.jp/v2/organizations/chitetsu/feeds/chitetsushinaidensha/files/feed.zip?rid=current",
+    "source": {
+      "label": "富山地方鉄道株式会社・市内電車GTFS（加工）",
+      "url": "https://gtfs-data.jp/search?agencyId=chitetsu&feedId=chitetsushinaidensha",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja"
+    },
+    "routes": {
+      "市内軌道線(3001-1)": [
+        "route-09afcc8504af",
+        "route-d6cd072ed87b"
+      ],
+      "市内軌道線(3001-2)": [
+        "route-09afcc8504af",
+        "route-d6cd072ed87b"
+      ],
+      "市内軌道線(3002-1)": [
+        "route-09afcc8504af",
+        "route-75af06de43a8",
+        "route-e992d58d6275",
+        "route-3c4610051238",
+        "route-d6cd072ed87b"
+      ],
+      "市内軌道線(3002-2)": [
+        "route-09afcc8504af",
+        "route-75af06de43a8",
+        "route-e992d58d6275",
+        "route-3c4610051238",
+        "route-d6cd072ed87b"
+      ],
+      "市内軌道線(3008-1)": [
+        "route-75af06de43a8",
+        "route-e992d58d6275",
+        "route-3c4610051238",
+        "route-d6cd072ed87b"
+      ],
+      "市内軌道線(3008-2)": [
+        "route-75af06de43a8",
+        "route-e992d58d6275",
+        "route-3c4610051238",
+        "route-d6cd072ed87b"
+      ],
+      "環状線(3003-1)": [
+        "route-71aeafb08048",
+        "route-09afcc8504af",
+        "route-75af06de43a8",
+        "route-d6cd072ed87b"
+      ],
+      "富山港線（南富山）(3004-1)": [
+        "route-ee51779f06b2",
+        "route-d6cd072ed87b",
+        "route-09afcc8504af"
+      ],
+      "富山港線（南富山）(3004-2)": [
+        "route-ee51779f06b2",
+        "route-d6cd072ed87b",
+        "route-09afcc8504af"
+      ],
+      "富山港線（南富山）(3004-3)": [
+        "route-ee51779f06b2",
+        "route-d6cd072ed87b",
+        "route-09afcc8504af"
+      ],
+      "富山港線（南富山）(3004-4)": [
+        "route-ee51779f06b2",
+        "route-d6cd072ed87b",
+        "route-09afcc8504af"
+      ],
+      "富山港線（富山大学前）(3005-1)": [
+        "route-ee51779f06b2",
+        "route-d6cd072ed87b",
+        "route-75af06de43a8",
+        "route-e992d58d6275",
+        "route-3c4610051238"
+      ],
+      "富山港線（富山大学前）(3005-2)": [
+        "route-ee51779f06b2",
+        "route-d6cd072ed87b",
+        "route-75af06de43a8",
+        "route-e992d58d6275",
+        "route-3c4610051238"
+      ],
+      "富山港線（富山大学前）(3005-3)": [
+        "route-ee51779f06b2",
+        "route-d6cd072ed87b",
+        "route-75af06de43a8",
+        "route-e992d58d6275",
+        "route-3c4610051238"
+      ],
+      "富山港線（富山大学前）(3005-4)": [
+        "route-ee51779f06b2",
+        "route-d6cd072ed87b",
+        "route-75af06de43a8",
+        "route-e992d58d6275",
+        "route-3c4610051238"
+      ],
+      "富山港線（環状線）(3006-1)": [
+        "route-ee51779f06b2",
+        "route-d6cd072ed87b",
+        "route-71aeafb08048",
+        "route-09afcc8504af",
+        "route-75af06de43a8"
+      ],
+      "富山港線（環状線）(3006-2)": [
+        "route-ee51779f06b2",
+        "route-d6cd072ed87b",
+        "route-71aeafb08048",
+        "route-09afcc8504af",
+        "route-75af06de43a8"
+      ]
+    },
+    "allowedRouteTypes": [
+      "3"
+    ],
+    "routeTypeNote": "公式GTFSデータリポジトリで『富山地方鉄道市内電車』としてバスの別フィードと区分。時刻表・停留場を市内電車の公式案内と照合。",
+    "directionLabels": {
+      "市内軌道線(3001-1)": {
+        "": "富山駅方面"
+      },
+      "市内軌道線(3001-2)": {
+        "": "南富山駅前方面"
+      },
+      "市内軌道線(3002-1)": {
+        "": "富山大学前方面"
+      },
+      "市内軌道線(3002-2)": {
+        "": "南富山駅前方面"
+      },
+      "市内軌道線(3008-1)": {
+        "": "富山大学前方面"
+      },
+      "市内軌道線(3008-2)": {
+        "": "富山駅方面"
+      },
+      "環状線(3003-1)": {
+        "": "グランドプラザ前経由・環状線"
+      },
+      "富山港線（南富山）(3004-1)": {
+        "0": "岩瀬浜方面"
+      },
+      "富山港線（南富山）(3004-2)": {
+        "1": "南富山駅前方面"
+      },
+      "富山港線（南富山）(3004-3)": {
+        "": "越中中島方面"
+      },
+      "富山港線（南富山）(3004-4)": {
+        "": "南富山駅前方面"
+      },
+      "富山港線（富山大学前）(3005-1)": {
+        "": "富山大学前方面"
+      },
+      "富山港線（富山大学前）(3005-2)": {
+        "": "岩瀬浜方面"
+      },
+      "富山港線（富山大学前）(3005-3)": {
+        "": "富山大学前方面"
+      },
+      "富山港線（富山大学前）(3005-4)": {
+        "": "越中中島方面"
+      },
+      "富山港線（環状線）(3006-1)": {
+        "": "グランドプラザ前経由・環状線"
+      },
+      "富山港線（環状線）(3006-2)": {
+        "": "グランドプラザ前経由・環状線"
+      }
+    },
+    "stopAliases": {
+      "トヨタモビリティ富山Gスクエア五福前": "トヨタモビリティ富山Gスクエア五福前（五福末広町）"
+    }
+  },
+  {
+    "id": "ise-railway",
+    "downloadUrl": "https://api.gtfs-data.jp/v2/organizations/isetetu/feeds/iserailway/files/feed.zip?rid=current",
+    "source": {
+      "label": "伊勢鉄道・伊勢線GTFS（加工）",
+      "url": "https://gtfs-data.jp/search?agencyId=isetetu&feedId=iserailway",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja"
+    },
+    "routes": {
+      "10": [
+        "route-0a2fe6f37144"
+      ],
+      "20": [
+        "route-0a2fe6f37144"
+      ],
+      "30": [
+        "route-0a2fe6f37144"
+      ]
+    },
+    "directionLabels": {
+      "10": {
+        "0": "津方面",
+        "1": "四日市方面"
+      },
+      "20": {
+        "0": "新宮・紀伊勝浦方面",
+        "1": "名古屋方面"
+      },
+      "30": {
+        "0": "伊勢市・鳥羽方面",
+        "1": "名古屋方面"
+      }
+    }
+  },
+  {
+    "id": "kotoden",
+    "downloadUrl": "https://www.kotoden.co.jp/publichtm/gtfs/gtfsdata/gtfs_kd.zip",
+    "source": {
+      "label": "高松琴平電気鉄道株式会社・鉄道GTFS（加工）",
+      "url": "https://www.kotoden.co.jp/publichtm/gtfs/index.html",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja"
+    },
+    "routes": {
+      "琴平線": [
+        "route-6fc34f9982c0"
+      ],
+      "志度線": [
+        "route-ce70a19efbd7"
+      ],
+      "長尾線": [
+        "route-fc0079ed759d",
+        "route-6fc34f9982c0"
+      ]
+    },
+    "directionLabels": {
+      "琴平線": {
+        "0": "琴電琴平方面",
+        "1": "高松築港方面"
+      },
+      "志度線": {
+        "0": "琴電志度方面",
+        "1": "瓦町方面"
+      },
+      "長尾線": {
+        "0": "長尾方面",
+        "1": "高松築港方面"
+      }
+    }
+  },
+  {
+    "id": "okayama-tram",
+    "downloadUrl": "https://okdweb.jcld.jp/gtfs/gtfs.zip",
+    "source": {
+      "label": "岡山電気軌道株式会社・路面電車GTFS（加工）",
+      "url": "https://loc.bus-vision.jp/ryobi/view/opendata.html",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+      "officialUrl": "https://www.okayama-kido.co.jp/tramway/",
+      "officialLabel": "岡山電気軌道 公式サイト"
+    },
+    "routes": {
+      "1001": [
+        "route-87e9de0724fd"
+      ],
+      "1002": [
+        "route-47747c5d5d5b",
+        "route-87e9de0724fd"
+      ]
+    },
+    "directionLabels": {
+      "1001": {
+        "0": "東山方面",
+        "1": "岡山駅前方面"
+      },
+      "1002": {
+        "0": "清輝橋方面",
+        "1": "岡山駅前方面"
+      }
+    },
+    "stopAliases": {
+      "東山": "東山・おかでんミュージアム",
+      "西大寺町": "西大寺町・岡山芸術創造劇場ハレノワ前"
+    }
+  },
+  {
+    "id": "manyosen",
+    "downloadUrl": "https://api.gtfs-data.jp/v2/organizations/manyosen/feeds/manyosen/files/feed.zip?rid=current",
+    "source": {
+      "label": "万葉線株式会社 GTFS（加工）",
+      "url": "https://gtfs-data.jp/search?agencyId=manyosen&feedId=manyosen",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja"
+    },
+    "routes": {
+      "中新湊止(12)": [
+        "route-62ab91ad2245",
+        "route-4ca53a7be56b"
+      ],
+      "中新湊止(2)": [
+        "route-62ab91ad2245",
+        "route-4ca53a7be56b"
+      ],
+      "米島口止(102)": [
+        "route-62ab91ad2245",
+        "route-4ca53a7be56b"
+      ],
+      "米島口止(3)": [
+        "route-62ab91ad2245"
+      ],
+      "越ノ潟行(1)": [
+        "route-62ab91ad2245",
+        "route-4ca53a7be56b"
+      ],
+      "越ノ潟行(11)": [
+        "route-62ab91ad2245",
+        "route-4ca53a7be56b"
+      ],
+      "高岡駅行(101)": [
+        "route-62ab91ad2245",
+        "route-4ca53a7be56b"
+      ],
+      "高岡駅行(111)": [
+        "route-62ab91ad2245",
+        "route-4ca53a7be56b"
+      ],
+      "高岡駅行(112)": [
+        "route-62ab91ad2245"
+      ]
+    },
+    "stopAliases": {
+      "TEKリサイクルセンター高岡 新吉久": "新吉久",
+      "サニーライブグループ 能町口": "能町口",
+      "ゼオン 荻布": "荻布",
+      "旧牧田組本社 六渡寺": "六渡寺",
+      "陽だまりの湯 旭ヶ丘": "旭ヶ丘"
+    },
+    "directionLabels": {
+      "中新湊止(12)": {
+        "0": "越ノ潟方面"
+      },
+      "中新湊止(2)": {
+        "0": "越ノ潟方面"
+      },
+      "米島口止(102)": {
+        "1": "高岡駅方面"
+      },
+      "米島口止(3)": {
+        "0": "越ノ潟方面"
+      },
+      "越ノ潟行(1)": {
+        "0": "越ノ潟方面"
+      },
+      "越ノ潟行(11)": {
+        "0": "越ノ潟方面"
+      },
+      "高岡駅行(101)": {
+        "1": "高岡駅方面"
+      },
+      "高岡駅行(111)": {
+        "1": "高岡駅方面"
+      },
+      "高岡駅行(112)": {
+        "1": "高岡駅方面"
+      }
+    }
+  },
+  {
+    "id": "tosaden-tram",
+    "downloadUrl": "https://api.gtfs-data.jp/v2/organizations/tosaden-kotsu/feeds/GTFS-Tosadentraffic_Streetcar/files/feed.zip?rid=current",
+    "source": {
+      "label": "とさでん交通株式会社 路面電車 GTFS（加工）",
+      "url": "https://ckan.odpt.org/dataset/tosaden_traffic_streetcar",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja"
+    },
+    "routes": {
+      "東西線上り_A": [
+        "route-d2668da11593",
+        "route-3f8f617908af"
+      ],
+      "東西線下り_A": [
+        "route-d2668da11593",
+        "route-3f8f617908af"
+      ],
+      "南北線上り_A": [
+        "route-d2668da11593",
+        "route-3f8f617908af",
+        "route-57cb45670bd6",
+        "route-cc23b264a776"
+      ],
+      "南北線下り_A": [
+        "route-d2668da11593",
+        "route-3f8f617908af",
+        "route-57cb45670bd6",
+        "route-cc23b264a776"
+      ]
+    },
+    "stopAliases": {
+      "デンテツ・ターミナルビル前": "デンテツターミナルビル前"
+    },
+    "directionLabels": {
+      "東西線上り_A": {
+        "1": "東西線 上り"
+      },
+      "東西線下り_A": {
+        "0": "東西線 下り"
+      },
+      "南北線上り_A": {
+        "1": "南北線 上り"
+      },
+      "南北線下り_A": {
+        "0": "南北線 下り"
+      }
+    }
+  },
+  {
+    "id": "kumamoto-tram",
+    "downloadUrl": "https://api.gtfs-data.jp/v2/organizations/kumamoto-shiden/feeds/kumamotoshiden/files/feed.zip?rid=current",
+    "source": {
+      "label": "熊本市交通局 熊本市電 GTFS（加工）",
+      "url": "https://gtfs-data.jp/search?agencyId=kumamoto-shiden&feedId=kumamotoshiden",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/"
+    },
+    "routes": {
+      "1": [
+        "route-24707a03d701",
+        "route-27cb2f663f1c",
+        "route-f6349e2cbd91",
+        "route-6e0096ae25f4"
+      ],
+      "2": [
+        "route-24707a03d701",
+        "route-27cb2f663f1c",
+        "route-f6349e2cbd91",
+        "route-ba3d0ae2389d"
+      ]
+    },
+    "stopAliases": {
+      "市立体育館前": "市立体育館前（県庁通）"
+    },
+    "directionLabels": {
+      "1": {
+        "0": "健軍町方面",
+        "1": "熊本駅前・田崎橋方面"
+      },
+      "2": {
+        "0": "健軍町方面",
+        "1": "上熊本方面"
+      }
+    }
+  },
+  {
+    "id": "kumamoto-electric",
+    "downloadUrl": "https://api.gtfs-data.jp/v2/organizations/kumamotodentetsu/feeds/kumamotodentetsu/files/feed.zip?rid=current",
+    "source": {
+      "label": "熊本電鉄 電車 GTFS（加工）",
+      "url": "https://gtfs-data.jp/search?agencyId=kumamotodentetsu&feedId=kumamotodentetsu",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja"
+    },
+    "routes": {
+      "1": [
+        "route-407e1b374c63",
+        "route-a90654aaff47"
+      ],
+      "2": [
+        "route-407e1b374c63"
+      ]
+    },
+    "directionLabels": {
+      "1": {
+        "0": "御代志方面",
+        "1": "藤崎宮前方面"
+      },
+      "2": {
+        "0": "北熊本方面",
+        "1": "上熊本方面"
+      }
+    }
+  },
+  {
+    "id": "konan",
+    "downloadUrl": "https://api.gtfs-data.jp/v2/organizations/hirosakicity/feeds/kounan-tetsudou/files/feed.zip?rid=current",
+    "source": {
+      "label": "弘前市・弘南鉄道株式会社 GTFS（加工）",
+      "url": "https://gtfs-data.jp/search?agencyId=hirosakicity&feedId=kounan-tetsudou",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja"
+    },
+    "routes": {
+      "10": [
+        "route-898f030c4c06"
+      ],
+      "20": [
+        "route-898f030c4c06"
+      ],
+      "30": [
+        "route-898f030c4c06"
+      ],
+      "40": [
+        "route-898f030c4c06"
+      ],
+      "50": [
+        "route-b0522e3bdd1a"
+      ],
+      "60": [
+        "route-b0522e3bdd1a"
+      ]
+    },
+    "directionLabels": {
+      "10": {
+        "1": "弘前方面"
+      },
+      "20": {
+        "1": "弘前方面"
+      },
+      "30": {
+        "0": "黒石方面"
+      },
+      "40": {
+        "0": "黒石方面"
+      },
+      "50": {
+        "1": "大鰐方面"
+      },
+      "60": {
+        "0": "中央弘前方面"
+      }
+    }
+  }
+]

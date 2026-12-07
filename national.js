@@ -1,5 +1,6 @@
 import { railDashboard } from "./app.js";
 import { stations as timetableStations } from "./data.js";
+import { hasGtfsService } from "./gtfs-timetables.js";
 
 const byId = (id) => document.getElementById(id);
 const stationTab = byId("national-tab-stations");
@@ -116,11 +117,11 @@ function indexDirectory(catalogue) {
   const operators = new Map(catalogue.operators.map((operator) => [operator.id, operator]));
   const routes = new Map(catalogue.lines.map((line) => [line.id, { ...line, operator: operators.get(line.operatorId), stations: [] }]));
   const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo", dateStyle: "short" }).format(new Date());
-  const availableRoutes = new Map(timetableStations.map((station) => [
+  const timetableRoutes = new Map(timetableStations.map((station) => [
     station.id,
-    new Set(station.lines.filter((line) => line.directions.some((direction) =>
+    new Map(station.lines.map((line) => [line.id, line.directions.some((direction) =>
       (!direction.validFrom || today >= direction.validFrom) && (!direction.validThrough || today <= direction.validThrough)
-    )).map(({ id }) => id)),
+    )])),
   ]));
   stationIndex = catalogue.stations.map((station) => {
     const stationRoutes = station.routes.map((id) => routes.get(id)).filter(Boolean);
@@ -139,9 +140,12 @@ function indexDirectory(catalogue) {
 
   routeIndex = [...routes.values()].map((route) => {
     const terms = operatorSearch(route.operator);
-    route.scheduledStationIds = new Set(route.stations.filter((station) =>
-      route.appRouteIds?.some((id) => availableRoutes.get(station.localId)?.has(id))
-    ).map(({ id }) => id));
+    route.scheduledStationIds = new Set(route.stations.filter((station) => {
+      const curated = timetableRoutes.get(station.localId ?? station.id);
+      const matchingIds = route.appRouteIds?.filter((id) => curated?.has(id));
+      return matchingIds?.length ? matchingIds.some((id) => curated.get(id))
+        : hasGtfsService(station.id, route.id, today);
+    }).map(({ id }) => id));
     return {
       record: route,
       prefectures: new Set(route.stations.map((station) => station.prefecture).filter(Boolean)),
@@ -177,6 +181,9 @@ function stationCard(entry) {
   const routeLabels = [...new Set(routes.map(railwayLabel))];
   const detail = routeLabels.slice(0, 2).join("・") + (routeLabels.length > 2 ? ` ほか${routeLabels.length - 2}路線` : "");
   if (detail) label.append(element("small", "national-card-detail", detail));
+  if (routes.some((route) => route.scheduledStationIds.has(station.id))) {
+    label.append(element("span", "national-service-station", "時刻表あり"));
+  }
   card.append(label, icon("chevron"));
   card.addEventListener("click", () => railDashboard.showStation(station));
   return card;
@@ -190,7 +197,7 @@ function routeCard({ record: route }) {
   label.append(element("strong", "national-card-name", railwayLabel(route)));
   const scheduled = route.scheduledStationIds.size;
   const metadata = [railwayKinds[route.kind], `${formatNumber.format(route.stations.length)}駅・停留場`,
-    route.kind === "shinkansen" && scheduled ? `時刻表 ${formatNumber.format(scheduled)}駅` : ""].filter(Boolean);
+    scheduled ? `時刻表 ${formatNumber.format(scheduled)}駅` : ""].filter(Boolean);
   label.append(element("small", "national-card-detail", metadata.join(" · ")));
   card.append(label, icon("chevron"));
   card.addEventListener("click", () => showRoute(route));
@@ -219,7 +226,7 @@ function showRoute(route) {
       button.type = "button";
       const detail = element("span", "national-route-station-meta");
       detail.append(element("small", "", station.prefecture || ""));
-      if (route.kind === "shinkansen" && route.scheduledStationIds.has(station.id)) {
+      if (route.scheduledStationIds.has(station.id)) {
         detail.append(element("span", "national-service-station", "時刻表あり"));
       }
       button.append(element("strong", "", station.name), detail, icon("chevron"));

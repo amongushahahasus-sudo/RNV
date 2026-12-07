@@ -1,7 +1,7 @@
 // Bump this version whenever the bundled app or timetable data is released.
 const scope = new URL(self.registration.scope);
 const cachePrefix = `mangonavi-offline-${encodeURIComponent(scope.pathname)}-`;
-const appCache = `${cachePrefix}v2026-12-07.8`;
+const appCache = `${cachePrefix}v2026-12-07.9`;
 const shell = [
   '/index.html',
   '/styles.css',
@@ -15,6 +15,9 @@ const shell = [
   '/app.js',
   '/christmas.js',
   '/data.js',
+  '/gtfs-timetables.js',
+  '/gtfs-data.js',
+  '/rail-city-data.js',
   '/national.js',
   '/national-data.json',
   '/photos.js',
