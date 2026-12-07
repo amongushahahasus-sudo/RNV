@@ -13,6 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="install.js"></script>
+  <script type="module" src="google-login.js"></script>
   <script type="module" src="national.js"></script>
 </head>
 <body>
@@ -35,6 +36,7 @@
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 10a7.6 7.6 0 0 0-13-3.6L4 9m0-5v5h5m-4.5 5a7.6 7.6 0 0 0 13 3.6L20 15m0 5v-5h-5"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11m-4-4 4 4 4-4M4.5 16v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"/></symbol>
+    <symbol id="i-account" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.3"/><path d="M5 20v-1.5a7 5 0 0 1 14 0V20"/></symbol>
   </svg>
 
   <aside class="sidebar" aria-label="mango RNV">
@@ -67,6 +69,7 @@
           <time id="clock-time">--:--</time><span class="timezone">JST</span>
         </div>
         <button id="open-install" class="install-trigger" type="button" aria-label="アプリを入手" aria-haspopup="dialog" title="アプリを入手"><svg class="icon"><use href="#i-download"/></svg><span>アプリを入手</span></button>
+        <button id="open-account" class="account-trigger install-trigger" type="button" aria-label="Googleログイン" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-account"/></svg><span id="account-label">Googleログイン</span></button>
       </div>
     </header>
 
@@ -95,6 +98,7 @@
             <div class="schedule-actions section-meta">
               <button type="button" id="open-shinkansen" class="shinkansen-shortcut"><svg class="icon"><use href="#i-train"/></svg>新幹線</button>
               <span id="board-calendar">定期ダイヤ</span>
+              <button id="departure-refresh" class="icon-button departure-refresh" type="button" aria-label="発車案内を更新" aria-controls="departure-list"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>更新</button>
             </div>
           </div>
           <div class="panel schedule-panel">
@@ -289,6 +293,21 @@
           <a id="offline-download" class="install-secondary" href="./download/mango-rnv.html" download="mango-rnv.html">HTMLをダウンロード<svg class="icon"><use href="#i-download"/></svg></a>
         </div>
       </section>
+    </div>
+  </dialog>
+
+  <dialog id="account-dialog" class="dialog account-dialog" aria-labelledby="account-title">
+    <div class="dialog-header">
+      <h2 id="account-title">Googleログイン</h2>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="閉じる"><svg class="icon"><use href="#i-close"/></svg></button></form>
+    </div>
+    <div class="dialog-content account-content">
+      <p id="account-status" role="status" hidden></p>
+      <div id="google-signin-button" hidden></div>
+      <div id="account-profile" hidden>
+        <p id="account-name"></p>
+        <button id="account-logout" class="install-secondary" type="button">ログアウト</button>
+      </div>
     </div>
   </dialog>
 

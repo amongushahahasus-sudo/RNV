@@ -1104,13 +1104,13 @@ function navigateTo(key) {
   }
 }
 
-function updateClock() {
+function updateClock({ force = false } = {}) {
   clearTimeout(departureTimer);
   if (document.hidden) return;
 
   const timestamp = Date.now();
   const minute = Math.floor(timestamp / MINUTE);
-  if (minute !== renderedMinute) {
+  if (force || minute !== renderedMinute) {
     const now = tokyoDate(timestamp);
     setText("clock-date", calendarDate(now));
     setText("clock-time", clockTime(now));
@@ -1168,6 +1168,10 @@ lineSelect.addEventListener("change", () => {
 });
 favoriteButton.addEventListener("click", toggleFavorite);
 fullTimetable.addEventListener("click", openTimetable);
+byId("departure-refresh").addEventListener("click", () => {
+  updateClock({ force: true });
+  showToast("発車案内を更新しました");
+});
 byId("open-info").addEventListener("click", () => infoDialog.showModal());
 for (const button of document.querySelectorAll("[data-open-info]")) {
   button.addEventListener("click", () => infoDialog.showModal());

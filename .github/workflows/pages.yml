@@ -26,11 +26,14 @@ jobs:
           node-version: '24'
 
       - name: Prepare app and refresh operation status
+        env:
+          GOOGLE_OAUTH_CLIENT_ID: ${{ vars.GOOGLE_OAUTH_CLIENT_ID }}
         run: |
           mkdir -p _site
           cp index.html styles.css *.js manifest.webmanifest national-data.json _site/
           cp -R assets download _site/
           touch _site/.nojekyll
+          node -e 'console.log(JSON.stringify({clientId: process.env.GOOGLE_OAUTH_CLIENT_ID?.trim() || ""}))' > _site/google-config.json
           node scripts/export-status.mjs _site
 
       - uses: actions/upload-pages-artifact@v3

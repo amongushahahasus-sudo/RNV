@@ -751,7 +751,20 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 .status-actions { display: flex; align-items: center; gap: 7px; }
+#schedule-section > .section-heading { flex-wrap: wrap; }
 .schedule-actions { display: flex; align-items: center; gap: 5px; }
+.departure-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  padding-inline: 8px;
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.departure-refresh .icon { width: 15px; height: 15px; }
 .shinkansen-shortcut {
   display: inline-flex;
   align-items: center;
@@ -960,6 +973,11 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .install-trigger:hover { background: #ffe6be; }
 .install-trigger .icon, .install-primary .icon, .install-secondary .icon { width: 16px; height: 16px; }
+.account-trigger { background: var(--surface); }
+.account-dialog { max-width: 400px; }
+.account-content { display: grid; gap: 12px; justify-items: start; }
+#account-status { color: var(--muted); font-size: 13px; line-height: 1.6; }
+#account-name { overflow-wrap: anywhere; margin-bottom: 9px; font-weight: 750; }
 .install-dialog { max-width: 510px; }
 .install-options { display: grid; gap: 0; padding-top: 2px; padding-bottom: 4px; }
 .install-option { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: start; gap: 13px; padding-block: 16px; }
@@ -996,6 +1014,10 @@ ul { list-style: none; margin: 0; padding: 0; }
   .install-trigger { width: 35px; min-height: 35px; padding: 0; }
   .install-trigger span { display: none; }
   .install-trigger .icon { width: 18px; height: 18px; }
+}
+@media (max-width: 410px) {
+  .topbar:has(.account-trigger) #clock-date,
+  .topbar:has(.account-trigger) .header-time-divider { display: none; }
 }
 @media (max-width: 360px) {
   #clock-date, .header-time-divider { display: none; }
