@@ -26,8 +26,10 @@ const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;
 const JST_OFFSET = 9 * 60 * MINUTE;
 const appPath = new URL("./", location.href).pathname;
-const FAVORITES_KEY = appPath === "/" || location.protocol === "file:"
-  ? "rail-navi:favorites" : `rail-navi:${appPath}:favorites`;
+const storagePrefix = appPath === "/" || location.protocol === "file:"
+  ? "rail-navi" : `rail-navi:${appPath}`;
+const FAVORITES_KEY = `${storagePrefix}:favorites`;
+const DEPARTURE_SELECTION_KEY = `${storagePrefix}:departure-selection`;
 const statusSnapshots = location.hostname.endsWith(".github.io")
   || document.querySelector('meta[name="rail-status-mode"]')?.content === "snapshot";
 const STATUS_MAX_AGE = 30 * MINUTE;
@@ -81,6 +83,7 @@ let stationById = new Map(stations.map((station) => [station.id, station]));
 let nationalStationById = new Map();
 let stationSearchIndex = stations.map(indexStation);
 let directionIndex = 0;
+let pendingDepartureSelection = readDepartureSelection();
 let favorites = readFavorites();
 let suggestions = [];
 let activeSuggestion = -1;
@@ -134,6 +137,28 @@ function readFavorites() {
     return new Set(Array.isArray(stored) ? stored : []);
   } catch {
     return new Set();
+  }
+}
+
+function readDepartureSelection() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(DEPARTURE_SELECTION_KEY));
+    return typeof stored?.stationId === "string" ? stored : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveDepartureSelection() {
+  pendingDepartureSelection = null;
+  try {
+    localStorage.setItem(DEPARTURE_SELECTION_KEY, JSON.stringify({
+      stationId: station.id,
+      routeId: route?.id,
+      directionLabel: route?.directions[directionIndex]?.label,
+    }));
+  } catch {
+    // Keep the board usable if browser storage is unavailable.
   }
 }
 
@@ -286,6 +311,7 @@ function renderDirections() {
     tab.setAttribute("aria-controls", "departure-list");
     tab.addEventListener("click", () => {
       directionIndex = index;
+      saveDepartureSelection();
       renderDirections();
       renderDepartures();
       directions.children[index].focus({ preventScroll: true });
@@ -319,6 +345,23 @@ function routeOperator(item) {
 
 function stationOperators(item) {
   return [...new Set(item.lines.map(routeOperator))];
+}
+
+function setDepartureSelection(item, routeId, directionLabel) {
+  station = item;
+  const preferred = item.lines.find(({ id }) => id === routeId)
+    ?? item.lines.find(({ nationalIds }) => nationalIds?.includes(routeId));
+  route = preferred ?? item.lines[0];
+  directionIndex = Math.max(0, preferred?.directions.findIndex(({ label }) => label === directionLabel) ?? 0);
+}
+
+function restoreDepartureSelection() {
+  if (!pendingDepartureSelection) return false;
+  const { stationId, routeId, directionLabel } = pendingDepartureSelection;
+  const item = stationById.get(stationId) ?? nationalStationById.get(stationId);
+  if (!item) return false;
+  setDepartureSelection(item, routeId, directionLabel);
+  return true;
 }
 
 function optionGroups(items, groupLabel, optionLabel) {
@@ -471,8 +514,10 @@ function onNationalLoaded(catalogue) {
   const choices = [...coveredStations, ...withoutSchedules];
   stationById = new Map(choices.map((item) => [item.id, item]));
   stationSearchIndex = choices.map(indexStation);
-  station = stationById.get(station.id) ?? station;
-  route = station.lines.find(({ id }) => id === route?.id) ?? station.lines[0];
+  if (!restoreDepartureSelection()) {
+    setDepartureSelection(stationById.get(station.id) ?? station, route?.id, route?.directions[directionIndex]?.label);
+  }
+  pendingDepartureSelection = null;
   renderBoard();
   renderFavorites();
   if (!stationResults.hidden) renderSuggestions();
@@ -544,12 +589,8 @@ function renderSuggestions() {
 
 function chooseStation(item, revealBoard = true, routeId) {
   if (!item) return;
-  station = stationById.get(item.id) ?? item;
-  const preferredRoute = routeId == null ? undefined : station.lines.find(({ id, nationalIds }) => (
-    id === routeId || nationalIds?.includes(routeId)
-  ));
-  route = preferredRoute ?? station.lines[0];
-  directionIndex = 0;
+  setDepartureSelection(stationById.get(item.id) ?? item, routeId);
+  saveDepartureSelection();
   stationQuery.value = "";
   hideSuggestions();
   renderBoard();
@@ -1121,8 +1162,8 @@ stationSelect.addEventListener("change", () => {
   chooseStation(stationById.get(stationSelect.value), false);
 });
 lineSelect.addEventListener("change", () => {
-  route = station.lines.find(({ id }) => id === lineSelect.value) ?? station.lines[0];
-  directionIndex = 0;
+  setDepartureSelection(station, lineSelect.value);
+  saveDepartureSelection();
   renderBoard();
 });
 favoriteButton.addEventListener("click", toggleFavorite);
@@ -1177,6 +1218,7 @@ for (const dialog of [timetableDialog, infoDialog, statusDialog]) {
 }
 
 renderQuickStations();
+restoreDepartureSelection();
 renderBoard();
 renderFavorites();
 renderInfoLinks();
