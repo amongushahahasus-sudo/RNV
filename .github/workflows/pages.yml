@@ -33,7 +33,10 @@ jobs:
           cp index.html styles.css *.js manifest.webmanifest national-data.json _site/
           cp -R assets download _site/
           touch _site/.nojekyll
-          node -e 'console.log(JSON.stringify({clientId: process.env.GOOGLE_OAUTH_CLIENT_ID?.trim() || ""}))' > _site/google-config.json
+          node <<'NODE' > _site/google-config.json
+          const clientId = process.env.GOOGLE_OAUTH_CLIENT_ID?.trim() || require('./google-config.json').clientId;
+          console.log(JSON.stringify({clientId}));
+          NODE
           node scripts/export-status.mjs _site
 
       - uses: actions/upload-pages-artifact@v3
