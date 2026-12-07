@@ -1,0 +1,241 @@
+/* The switch remains available in December when the decoration is turned off. */
+.christmas-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  margin-top: 7px;
+  padding: 3px 4px 3px 9px;
+  border: 1px solid #71512747;
+  border-radius: 999px;
+  background: #fffaf1c2;
+  color: #523316;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+.christmas-toggle:hover { background: #fffaf1; }
+#christmas-toggle-state {
+  min-width: 27px;
+  padding: 3px 5px;
+  border-radius: 999px;
+  background: #efe6db;
+  color: #5d4737;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.christmas-toggle[aria-pressed="true"] #christmas-toggle-state {
+  background: #d9ede1;
+  color: #205940;
+}
+
+html[data-season="christmas"] {
+  --canvas: #102e25;
+  --line: #dfe8df;
+  --winter-text: #fff8eb;
+  --winter-muted: #d1e3d9;
+  --winter-gold: #f9d790;
+  background-image:
+    radial-gradient(ellipse at 74% 0%, #305a4373, transparent 66%),
+    linear-gradient(148deg, #102b23, #183d30 58%, #102e27);
+  background-attachment: fixed;
+}
+
+html[data-season="christmas"] :is(.topbar-label, #clock-time, .brand, .mobile-brand, .section-heading h1, .section-heading h2) {
+  color: var(--winter-text);
+}
+
+html[data-season="christmas"] :is(.header-time, .header-time .icon, .timezone, .section-meta, .main-footer,
+  .main-footer a, .main-footer button, .national-result-summary, .national-pages, .offline-label) {
+  color: var(--winter-muted);
+}
+
+html[data-season="christmas"] .header-time-divider { background: #93b3a153; }
+html[data-season="christmas"] .brand-name span { color: var(--winter-gold); }
+html[data-season="christmas"] .main-footer :is(a, button):hover { color: var(--winter-gold); }
+
+html[data-season="christmas"] .sidebar {
+  background: #0e2922;
+  border-color: #325244;
+  box-shadow: 0 0 22px #061b1647;
+}
+
+html[data-season="christmas"] .sidebar-bottom { border-top-color: #325244; }
+html[data-season="christmas"] :is(.nav-link, .source-button) { color: var(--winter-muted); }
+html[data-season="christmas"] :is(.nav-link, .source-button):hover {
+  background: #244938;
+  color: var(--winter-text);
+}
+
+html[data-season="christmas"] .nav-link:is(.is-active, [aria-current="page"]) {
+  background: #2c4b39;
+  color: var(--winter-gold);
+}
+
+html[data-season="christmas"] .nav-link:is(.is-active, [aria-current="page"])::before { background: #f6b950; }
+html[data-season="christmas"] .national-header {
+  border-color: #547968;
+  background: linear-gradient(105deg, #193b2d, #295242);
+  color: var(--winter-text);
+}
+
+html[data-season="christmas"] .national-header p { color: var(--winter-muted); }
+html[data-season="christmas"] .national-stats > div { background: #fff8e8; border-color: #d4bd8a; }
+html[data-season="christmas"] .dialog::backdrop { background: #061a17a8; }
+
+html[data-season="christmas"] .hero {
+  --winter-train-gap: clamp(54px, 8vw, 120px);
+  background-color: #173a2c;
+  background-image:
+    linear-gradient(98deg, #14392c 0%, #1c4637 33%, #153f34de 47%, #13352c47 68%, #16382c37 100%),
+    linear-gradient(to left, #1d3e31 var(--winter-train-gap), transparent calc(var(--winter-train-gap) + 128px)),
+    var(--hero-train-photo);
+  background-size: cover, cover, max(70%, 615px) auto;
+  background-position: center, center, right var(--winter-train-gap) center;
+  color: var(--winter-text);
+  box-shadow: inset 0 0 0 1px #a6ca895f, 0 12px 27px #071b1661;
+}
+
+html[data-season="christmas"] .hero-content { z-index: 3; }
+html[data-season="christmas"] .hero :is(.hero-region, .hero-shortcuts, .hero-catalogue) { color: var(--winter-gold); }
+html[data-season="christmas"] .hero-content > p { color: var(--winter-muted); }
+html[data-season="christmas"] .hero .hero-catalogue:hover { color: var(--winter-text); }
+html[data-season="christmas"] .hero :is(.station-search, .quick-station) { background: #fff9ed; }
+html[data-season="christmas"] .hero .quick-station:hover { background: #ffedca; }
+html[data-season="christmas"] .hero .search-submit { background: #f0bd66; color: #422706; }
+html[data-season="christmas"] .hero .search-submit:hover { background: #fbd48a; }
+html[data-season="christmas"] .christmas-toggle { background: #fff7e8; }
+html[data-season="christmas"] .christmas-toggle:hover { background: #ffe8bb; }
+
+html[data-season="christmas"] .christmas-ornaments {
+  position: absolute;
+  z-index: 1;
+  right: 3px;
+  bottom: 1px;
+  width: clamp(131px, 18.3vw, 252px);
+  aspect-ratio: 1;
+  background:
+    url("assets/christmas-ornaments.webp") center / contain no-repeat,
+    radial-gradient(ellipse, #b7d39931, transparent 69%);
+  filter: drop-shadow(0 0 1px #fff3cf99) drop-shadow(0 5px 7px #071d18b3);
+  pointer-events: none;
+}
+
+html[data-season="christmas"] .dashboard-grid .board-section {
+  position: relative;
+  z-index: 2;
+}
+
+html[data-season="christmas"] .dashboard-grid .panel {
+  border-color: #cadae0;
+  box-shadow: 0 5px 15px #355e5d13;
+}
+
+html[data-season="christmas"] .dashboard-grid .section-icon {
+  background: #e0efe6;
+  color: #2c654d;
+}
+
+html[data-season="christmas"] #status-section .section-icon {
+  background: #f4e2e3;
+  color: #8b3849;
+}
+
+html[data-season="christmas"] .dashboard-grid .board-section > .section-heading {
+  position: relative;
+}
+
+/* Rounded mounds along the tops of both timetable boards. */
+html[data-season="christmas"] .dashboard-grid .board-section > .section-heading::after {
+  position: absolute;
+  z-index: 2;
+  inset: calc(100% + 4px) 3px auto;
+  height: 19px;
+  content: "";
+  background:
+    radial-gradient(ellipse closest-side, #fff 83%, #f7fbff 94%, transparent) 1% 1px / 14% 17px no-repeat,
+    radial-gradient(ellipse closest-side, #fff 85%, #f3f8fc 97%, transparent) 11% 4px / 18% 13px no-repeat,
+    radial-gradient(ellipse closest-side, #fff 87%, #f5f9fd 97%, transparent) 24% 2px / 19% 16px no-repeat,
+    radial-gradient(ellipse closest-side, #fff 87%, #f2f8fc 96%, transparent) 43% 4px / 25% 14px no-repeat,
+    radial-gradient(ellipse closest-side, #fff 85%, #f6faff 97%, transparent) 64% 1px / 24% 17px no-repeat,
+    radial-gradient(ellipse closest-side, #fff 88%, #f3f8fc 96%, transparent) 83% 4px / 19% 15px no-repeat,
+    radial-gradient(ellipse closest-side, #fff 85%, #f5f9fc 97%, transparent) 99% 2px / 17% 16px no-repeat,
+    linear-gradient(#fff, #eaf4fb) center 63% / 99% 7px no-repeat;
+  border-radius: 18px;
+  filter: drop-shadow(0 1px 1px #7097b568) drop-shadow(0 2px 1px #9cb2bf44);
+  pointer-events: none;
+}
+
+html[data-season="christmas"] #status-section > .section-heading::after {
+  transform: scaleX(-1);
+}
+
+/* Behind interactive controls, and contained even as drifting flakes leave the viewport. */
+html[data-season="christmas"] .christmas-snow {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  mask-image: linear-gradient(black, black 51%, #000a 78%, #0003);
+}
+
+html[data-season="christmas"] .christmas-snow > .christmas-flake {
+  position: absolute;
+  top: -10px;
+  left: var(--snow-left);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 2px 1px #7596a23c;
+  opacity: .8;
+  animation: christmas-fall var(--snow-duration) var(--snow-delay) linear infinite;
+}
+
+html[data-season="christmas"] .christmas-snow > .christmas-flake:nth-child(3n) { opacity: .51; }
+html[data-season="christmas"] .christmas-snow > .christmas-flake:nth-child(7n) { opacity: .93; }
+
+@keyframes christmas-fall {
+  0% { transform: translate3d(0, -4vh, 0); }
+  40% { transform: translate3d(calc(var(--snow-drift) * .24), 42vh, 0); }
+  70% { transform: translate3d(calc(var(--snow-drift) * .75), 75vh, 0); }
+  100% { transform: translate3d(var(--snow-drift), calc(100vh + 20px), 0); }
+}
+
+@media (max-width: 740px) {
+  html[data-season="christmas"] .hero {
+    background-image:
+      linear-gradient(93deg, #12372cf5 0%, #173e32f5 40%, #17392bd7 66%, #24443997 100%),
+      var(--hero-train-photo);
+    background-size: cover, auto 112%;
+    background-position: center, right center;
+  }
+
+  html[data-season="christmas"] .hero h1 {
+    font-size: clamp(22px, 6.9vw, 33px);
+    line-height: clamp(31.72px, 8.66vw, 40.26px);
+  }
+
+  html[data-season="christmas"] .christmas-ornaments {
+    top: 7px;
+    right: 5px;
+    bottom: auto;
+    width: clamp(86px, 24vw, 106px);
+  }
+
+  html[data-season="christmas"] .dashboard-grid .board-section > .section-heading::after {
+    top: calc(100% + 1px);
+    height: 17px;
+  }
+
+  html[data-season="christmas"] .nav-link:is(.is-active, [aria-current="page"]) { background: #172f25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-season="christmas"] .christmas-snow { display: none; }
+}

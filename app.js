@@ -1,5 +1,6 @@
 import { stations, lines, localStatusLines, sources } from "./data.js";
 import { photos } from "./photos.js";
+import { updateChristmasTheme } from "./christmas.js";
 
 const byId = (id) => document.getElementById(id);
 const stationForm = byId("station-form");
@@ -1173,6 +1174,7 @@ function updateClock({ force = false, tick = false } = {}) {
   if (document.hidden) return;
 
   const timestamp = Date.now();
+  updateChristmasTheme(timestamp);
   const minute = Math.floor(timestamp / MINUTE);
   if (force || minute !== renderedMinute) {
     const now = tokyoDate(timestamp);

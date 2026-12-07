@@ -132,12 +132,13 @@ ul { list-style: none; margin: 0; padding: 0; }
 .timezone { color: #6e5542; font: 700 9px/1 var(--number-font); letter-spacing: .08em; }
 
 .hero {
+  --hero-train-photo: url("assets/vehicle-chubu-315.webp");
   position: relative;
   min-height: 271px;
   border-radius: 19px;
   color: #3b220f;
   background-color: #ffc354;
-  background-image: linear-gradient(94deg, #ffda75 0%, #ffca60 31%, #ffc15aef 43%, #f9ac4c45 64%, #ae622610 100%), url("assets/vehicle-chubu-315.webp");
+  background-image: linear-gradient(94deg, #ffda75 0%, #ffca60 31%, #ffc15aef 43%, #f9ac4c45 64%, #ae622610 100%), var(--hero-train-photo);
   background-repeat: no-repeat;
   background-size: cover, max(66%, 650px) auto;
   background-position: center, right center;
@@ -676,7 +677,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   .hero {
     min-height: 228px;
     border-radius: 14px;
-    background-image: linear-gradient(95deg, #ffd574f7 0%, #ffc461eb 46%, #ffb74db0 78%, #e78a3c6c 100%), url("assets/vehicle-chubu-315.webp");
+    background-image: linear-gradient(95deg, #ffd574f7 0%, #ffc461eb 46%, #ffb74db0 78%, #e78a3c6c 100%), var(--hero-train-photo);
     background-size: cover, auto 112%;
   }
   .hero-content { width: 100%; padding: 18px 16px; }

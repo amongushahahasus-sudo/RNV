@@ -12,6 +12,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="christmas.css">
   <script type="module" src="install.js"></script>
   <script type="module" src="google-login.js"></script>
   <script type="module" src="email-login.js"></script>
@@ -77,6 +78,7 @@
 
     <div id="dashboard-view">
       <section class="hero" aria-labelledby="hero-heading">
+        <span class="christmas-ornaments" aria-hidden="true"></span>
         <div class="hero-content">
           <div class="hero-region"><svg class="icon"><use href="#i-pin"/></svg>全国の鉄道</div>
           <h1 id="hero-heading">時刻表・運行情報</h1>
@@ -89,6 +91,7 @@
             <div id="station-results" class="station-results" hidden></div>
           </form>
           <div class="hero-shortcuts"><span>主要駅</span><div id="quick-stations" class="quick-stations"></div><button type="button" class="hero-catalogue" data-nav="national">駅・路線一覧<svg class="icon"><use href="#i-chevron"/></svg></button></div>
+          <button id="christmas-toggle" class="christmas-toggle" type="button" aria-pressed="true" hidden>クリスマス装飾 <span id="christmas-toggle-state" aria-hidden="true">オン</span></button>
         </div>
       </section>
 

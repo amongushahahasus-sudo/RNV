@@ -1,10 +1,11 @@
 // Bump this version whenever the bundled app or timetable data is released.
 const scope = new URL(self.registration.scope);
 const cachePrefix = `mangonavi-offline-${encodeURIComponent(scope.pathname)}-`;
-const appCache = `${cachePrefix}v2026-12-07.7`;
+const appCache = `${cachePrefix}v2026-12-07.8`;
 const shell = [
   '/index.html',
   '/styles.css',
+  '/christmas.css',
   '/manifest.webmanifest',
   '/install.js',
   '/google-login.js',
@@ -12,6 +13,7 @@ const shell = [
   '/timetable-feedback.js',
   '/backend.js',
   '/app.js',
+  '/christmas.js',
   '/data.js',
   '/national.js',
   '/national-data.json',
@@ -35,6 +37,7 @@ const shell = [
   '/assets/app-icon-512.png',
   '/assets/app-icon-maskable-512.png',
   '/assets/apple-touch-icon.png',
+  '/assets/christmas-ornaments.webp',
   '/assets/vehicle-chubu-315.webp',
   '/assets/vehicle-hokkaido-261.webp',
   '/assets/vehicle-hokkaido-789.webp',
