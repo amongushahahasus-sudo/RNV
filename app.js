@@ -95,6 +95,8 @@ let statusLoading = false;
 let statusAttempted = false;
 let activeStatusLine = null;
 let toastTimer;
+let departureTimer;
+let renderedMinute;
 
 function element(tag, className, text) {
   const result = document.createElement(tag);
@@ -209,7 +211,7 @@ function upcomingTrains(direction, now) {
         kind,
       };
     });
-  }).filter(({ minutesLeft }) => minutesLeft >= 0)
+  }).filter(({ minutesLeft }) => minutesLeft > 0)
     .sort((a, b) => a.minutesLeft - b.minutesLeft);
 }
 
@@ -1062,12 +1064,21 @@ function navigateTo(key) {
 }
 
 function updateClock() {
-  const now = tokyoDate();
-  const time = clockTime(now);
-  if (byId("clock-time").textContent === time) return;
-  setText("clock-date", calendarDate(now));
-  setText("clock-time", time);
-  renderDepartures(now);
+  clearTimeout(departureTimer);
+  if (document.hidden) return;
+
+  const timestamp = Date.now();
+  const minute = Math.floor(timestamp / MINUTE);
+  if (minute !== renderedMinute) {
+    const now = tokyoDate(timestamp);
+    setText("clock-date", calendarDate(now));
+    setText("clock-time", clockTime(now));
+    renderDepartures(now);
+    renderedMinute = minute;
+  }
+
+  // Recalculate from the device clock at each minute boundary, including after suspension.
+  departureTimer = setTimeout(updateClock, (minute + 1) * MINUTE - Date.now());
 }
 
 stationQuery.setAttribute("role", "combobox");
@@ -1173,5 +1184,7 @@ setupPhotoRegions();
 updateClock();
 if (statusArea && statusArea.value !== "local") changeStatusArea();
 else refreshStatus();
-setInterval(updateClock, 1000);
+document.addEventListener("visibilitychange", updateClock);
+window.addEventListener("pageshow", updateClock);
+window.addEventListener("focus", updateClock);
 setInterval(refreshStatus, 3 * MINUTE);
