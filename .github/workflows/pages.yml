@@ -30,7 +30,7 @@ jobs:
           GOOGLE_OAUTH_CLIENT_ID: ${{ vars.GOOGLE_OAUTH_CLIENT_ID }}
         run: |
           mkdir -p _site
-          cp index.html styles.css *.js manifest.webmanifest national-data.json _site/
+          cp index.html styles.css *.js manifest.webmanifest national-data.json supabase-config.json _site/
           cp -R assets download _site/
           touch _site/.nojekyll
           node <<'NODE' > _site/google-config.json

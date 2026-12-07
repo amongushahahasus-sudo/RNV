@@ -226,10 +226,12 @@ function upcomingTrains(direction, now) {
     if (!withinSchedulePeriod(direction, serviceDate(day))) return [];
     const kind = scheduleKind(day, direction);
     const schedule = scheduleFor(direction, kind) ?? [];
-    return schedule.map((train) => {
+    return schedule.map((train, index) => {
       const trainMinute = timetableMinutes(train.time);
       return {
         ...train,
+        scheduledMinute: (midnight + dayOffset * DAY) / MINUTE + trainMinute,
+        scheduleIndex: index,
         minutesLeft: dayOffset * 1440 + trainMinute - nowMinute,
         displayTime: `${pad(Math.floor(trainMinute / 60) % 24)}:${pad(trainMinute % 60)}`,
         dayOffset: dayOffset + Math.floor(trainMinute / 1440),
@@ -253,9 +255,67 @@ function platformLabel(value) {
   return /^\d+$/.test(value) ? `${value}番線` : value || "不明";
 }
 
-function renderDepartures(now = tokyoDate()) {
+function replaceDepartureRows(list, rows, now, animate) {
+  const first = list.firstElementChild;
+  const minute = Math.floor(now.getTime() / MINUTE);
+  const shouldAnimate = animate && first?.animate
+    && first.dataset.scheduledMinute === String(minute)
+    && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!shouldAnimate || !list.offsetWidth) {
+    list.replaceChildren(...rows);
+    return;
+  }
+
+  const previousPositions = new Map([...list.children].map((row) => [
+    row.dataset.departureKey, row.getBoundingClientRect().top,
+  ]));
+  const exitTop = first.getBoundingClientRect().top - list.getBoundingClientRect().top;
+  const exitHeight = first.getBoundingClientRect().height;
+  list.replaceChildren(...rows);
+
+  const motion = { duration: 360, easing: "cubic-bezier(.22, .68, .25, 1)" };
+  for (const row of rows) {
+    const previousTop = previousPositions.get(row.dataset.departureKey);
+    if (previousTop === undefined) continue;
+    const offset = previousTop - row.getBoundingClientRect().top;
+    if (offset > 0) row.animate([{ transform: `translateY(${offset}px)` }, { transform: "translateY(0)" }], motion);
+  }
+
+  first.classList.add("departure-exiting");
+  first.setAttribute("aria-hidden", "true");
+  first.inert = true;
+  first.style.top = `${exitTop}px`;
+  first.style.height = `${exitHeight}px`;
+  if (!rows.length) list.style.setProperty("--departure-exit-height", `${exitHeight}px`);
+  list.append(first);
+  const exit = first.animate([
+    { transform: "translateX(0)", opacity: 1 },
+    { transform: "translateX(105%)", opacity: 0 },
+  ], motion);
+  exit.addEventListener("finish", () => {
+    first.remove();
+    if (!rows.length) list.style.removeProperty("--departure-exit-height");
+  }, { once: true });
+}
+
+function updateTimetableReport(reason) {
+  if (!byId("timetable-feedback")) return;
+  const detail = reason && route ? {
+    stationId: station.id,
+    stationName: stationDisplayName(station),
+    routeId: route.id,
+    routeName: route.label,
+    reason,
+  } : null;
+  document.dispatchEvent(new CustomEvent("rnv:timetable-report-context", { detail }));
+}
+
+function renderDepartures(now = tokyoDate(), { animate = false } = {}) {
   const direction = route?.directions?.[directionIndex];
   const list = byId("departure-list");
+  const selection = JSON.stringify([station.id, route?.id, directionIndex]);
+  const sameSelection = list.dataset.departureSelection === selection;
+  list.dataset.departureSelection = selection;
   if (!direction) {
     setText("board-calendar", "時刻表未掲載");
     setText("board-date", "");
@@ -266,6 +326,7 @@ function renderDepartures(now = tokyoDate()) {
     if (timetable) empty.append(externalLink("事業者の時刻表を確認 ↗", timetable, "dialog-source-link"));
     else if (operatorSite) empty.append(externalLink("事業者の公式サイトを開く ↗", operatorSite, "dialog-source-link"));
     list.replaceChildren(empty);
+    updateTimetableReport("unpublished");
     return;
   }
   const trains = upcomingTrains(direction, now).slice(0, 4);
@@ -283,6 +344,8 @@ function renderDepartures(now = tokyoDate()) {
   const rows = trains.map((train, index) => {
     const first = index === 0;
     const row = element("li", `departure-row${first ? " is-next" : ""}`);
+    row.dataset.departureKey = `${train.scheduledMinute}:${train.scheduleIndex}`;
+    row.dataset.scheduledMinute = train.scheduledMinute;
     const time = element("time", "departure-time", train.displayTime);
     time.dateTime = train.displayTime;
     const destination = element("div", "departure-destination");
@@ -294,12 +357,13 @@ function renderDepartures(now = tokyoDate()) {
     row.append(time, destination, platform, remaining);
     return row;
   });
-  list.replaceChildren(...rows);
+  replaceDepartureRows(list, rows, now, animate && sameSelection);
   if (!rows.length) {
     const message = todayPublished ? "掲載されている発車時刻がありません。"
       : current ? "この日の時刻表は未掲載です。" : "時刻表の掲載期間外です。詳しくは情報元の案内をご確認ください。";
     list.append(element("li", "empty-state", message));
   }
+  updateTimetableReport(rows.length || todayPublished ? null : current ? "unpublished" : "expired");
 }
 
 function renderDirections() {
@@ -1104,7 +1168,7 @@ function navigateTo(key) {
   }
 }
 
-function updateClock({ force = false } = {}) {
+function updateClock({ force = false, tick = false } = {}) {
   clearTimeout(departureTimer);
   if (document.hidden) return;
 
@@ -1114,12 +1178,13 @@ function updateClock({ force = false } = {}) {
     const now = tokyoDate(timestamp);
     setText("clock-date", calendarDate(now));
     setText("clock-time", clockTime(now));
-    renderDepartures(now);
+    const animate = tick && minute === renderedMinute + 1 && timestamp - minute * MINUTE < 1500;
+    renderDepartures(now, { animate });
     renderedMinute = minute;
   }
 
   // Recalculate from the device clock at each minute boundary, including after suspension.
-  departureTimer = setTimeout(updateClock, (minute + 1) * MINUTE - Date.now());
+  departureTimer = setTimeout(() => updateClock({ tick: true }), (minute + 1) * MINUTE - Date.now());
 }
 
 stationQuery.setAttribute("role", "combobox");

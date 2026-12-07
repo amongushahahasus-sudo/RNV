@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="install.js"></script>
   <script type="module" src="google-login.js"></script>
+  <script type="module" src="email-login.js"></script>
+  <script type="module" src="timetable-feedback.js"></script>
   <script type="module" src="national.js"></script>
 </head>
 <body>
@@ -69,7 +71,7 @@
           <time id="clock-time">--:--</time><span class="timezone">JST</span>
         </div>
         <button id="open-install" class="install-trigger" type="button" aria-label="アプリを入手" aria-haspopup="dialog" title="アプリを入手"><svg class="icon"><use href="#i-download"/></svg><span>アプリを入手</span></button>
-        <button id="open-account" class="account-trigger install-trigger" type="button" aria-label="Googleログイン" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-account"/></svg><span id="account-label">Googleログイン</span></button>
+        <button id="open-account" class="account-trigger install-trigger" type="button" aria-label="ログイン" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-account"/></svg><span id="account-label">ログイン</span></button>
       </div>
     </header>
 
@@ -126,6 +128,9 @@
               <span>発車時刻</span><span>行き先・種別</span><span>のりば</span><span>発車まで</span>
             </div>
             <ul id="departure-list" class="departure-list" aria-label="次の発車" aria-live="polite"></ul>
+            <div id="timetable-feedback" class="timetable-feedback" hidden>
+              <button id="open-timetable-feedback" class="timetable-feedback-action" type="button" aria-haspopup="dialog" aria-controls="timetable-report-dialog">運営に報告</button>
+            </div>
             <div class="panel-footer">
               <button id="full-timetable" class="panel-link" type="button">時刻表をすべて見る<svg class="icon"><use href="#i-right"/></svg></button>
             </div>
@@ -298,17 +303,51 @@
 
   <dialog id="account-dialog" class="dialog account-dialog" aria-labelledby="account-title">
     <div class="dialog-header">
-      <h2 id="account-title">Googleログイン</h2>
+      <h2 id="account-title">ログイン</h2>
       <form method="dialog"><button type="submit" class="icon-button" aria-label="閉じる"><svg class="icon"><use href="#i-close"/></svg></button></form>
     </div>
     <div class="dialog-content account-content">
-      <p id="account-status" role="status" hidden></p>
-      <div id="google-signin-button" hidden></div>
-      <div id="account-profile" hidden>
-        <p id="account-name"></p>
-        <button id="account-logout" class="install-secondary" type="button">ログアウト</button>
-      </div>
+      <section class="account-method" aria-labelledby="google-login-title">
+        <h3 id="google-login-title">Google</h3>
+        <p id="account-status" role="status" hidden></p>
+        <div id="google-signin-button" hidden></div>
+        <div id="account-profile" hidden>
+          <p id="account-name"></p>
+          <button id="account-logout" class="install-secondary" type="button">Googleからログアウト</button>
+        </div>
+      </section>
+      <section class="account-method email-login" aria-labelledby="email-login-title">
+        <h3 id="email-login-title">メールでログイン</h3>
+        <form id="email-login-form" class="email-login-form">
+          <label for="email-login-address">メールアドレス</label>
+          <input id="email-login-address" type="email" autocomplete="email" maxlength="254" required disabled>
+          <button id="email-login-send" class="install-primary" type="submit" disabled>ログインリンクを送信</button>
+        </form>
+        <div id="email-login-profile" hidden>
+          <p id="email-login-profile-address"></p>
+          <button id="email-login-logout" class="install-secondary" type="button">メールアカウントからログアウト</button>
+        </div>
+        <p id="email-login-message" role="status" hidden></p>
+        <button id="email-login-retry" class="install-secondary" type="button" hidden>再読み込み</button>
+      </section>
     </div>
+  </dialog>
+
+  <dialog id="timetable-report-dialog" class="dialog timetable-report-dialog" aria-labelledby="timetable-report-title">
+    <div class="dialog-header">
+      <h2 id="timetable-report-title">運営に報告</h2>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="閉じる"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    </div>
+    <form id="timetable-report-form" class="dialog-content timetable-report-form">
+      <p>駅・路線と時刻表の掲載状況を運営に送ります。</p>
+      <dl class="timetable-report-context">
+        <div><dt>駅</dt><dd id="timetable-report-station"></dd></div>
+        <div><dt>路線</dt><dd id="timetable-report-route"></dd></div>
+        <div><dt>掲載状況</dt><dd id="timetable-report-reason"></dd></div>
+      </dl>
+      <button id="timetable-report-submit" class="install-primary" type="submit" disabled>報告する</button>
+      <p id="timetable-report-status" role="status"></p>
+    </form>
   </dialog>
 
   <dialog id="info-dialog" class="dialog info-dialog" aria-labelledby="info-title">

@@ -79,7 +79,7 @@ async function verifyCredential(credential, clientId, nonce) {
 
 function clearProfile(text) {
   clearTimeout(expiryTimer);
-  accountTitle("Googleログイン");
+  accountTitle("ログイン");
   name.textContent = "";
   profile.hidden = true;
   button.hidden = false;
